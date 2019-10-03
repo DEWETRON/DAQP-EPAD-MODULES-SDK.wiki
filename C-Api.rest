@@ -1,0 +1,92 @@
+==========================
+DW Modules API C interface
+==========================
+
+.. code:: c
+
+  typedef void* ModuleHandle;
+
+.. code:: c
+
+  int DeWeModulesLoad(void);
+
+
+
+
+.. code:: c
+
+  void DeWeModulesUnload(void);
+
+
+.. code:: c
+
+  int DeWeInit();
+
+
+.. code:: c
+
+  int DeWeDeInit();
+
+.. code:: c
+
+  ModuleHandle DeWeCreateModule(const char* name, const char* fw_revision, const char* port, uint8 address);
+
+.. code:: c
+
+  ModuleHandle DeWeGetModule(const char* port, uint8 address);
+
+.. code:: c
+
+  int DeWeGetParamStrLen(ModuleHandle mh, const char* source, const char* path, uint32* buffer_len);
+
+.. code:: c
+
+  int DeWeGetParamStr(ModuleHandle mh, const char* source, const char* path, char* buffer, uint32 buffer_len);
+
+.. code:: c
+
+  int DeWeSetParamStr(ModuleHandle mh, const char* source, const char* path, const char* buffer);
+
+.. code:: c
+
+  int DeWeGetParamXMLLen(ModuleHandle mh, const char* source, const char* path, uint32* buffer_len);
+
+.. code:: c
+
+  int DeWeGetParamXml(ModuleHandle mh, const char* source, const char* path, char* buffer, uint32 buffer_len);
+
+.. code:: c
+
+  int DeWeGetParam_i32(ModuleHandle mh, uint32 command, int* val);
+
+.. code:: c
+
+  int DeWeSetParam_i32(ModuleHandle mh, uint32 command, int val);
+
+.. code:: c
+
+  int DeWeGetParam_Ptr(ModuleHandle mh, uint32 command, void* val, uint32 size);
+
+.. code:: c
+
+  int DeWeSetParam_Ptr(ModuleHandle mh, uint32 command, void* val, uint32 size);
+
+.. code:: c
+
+  int DeWeScanAddress(ModuleHandle mh, const char* port, uint8 addr, int* status);
+
+.. code:: c
+
+  int DeWeSetAddress(ModuleHandle mh, const char* port, uint8 addr);
+
+.. code:: c
+
+  int DeWeSimAddSerialPort(const char* port);
+
+.. code:: c
+
+  int DeWeSimAddModule(const char* name, const char* fw_revision, const char* port, uint8 address);
+
+.. code:: c
+
+  int DeWeSimRemoveModule(const char* port, uint8 address);
